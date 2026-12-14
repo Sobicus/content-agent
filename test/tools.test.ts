@@ -129,3 +129,13 @@ describe("McpHub", () => {
     await expect(new McpHub({}).call("linkedin", "x", {})).rejects.toThrow(/not configured/);
   });
 });
+
+describe("connectStdio", () => {
+  it("shows the server's stderr when it fails to start", async () => {
+    const hub = new McpHub(
+      parseConfig({ mcpServers: { broken: { command: process.execPath, args: ["-e", "process.stderr.write('missing LINKEDIN_CLIENT_ID'); process.exit(1)"] } } }).mcpServers,
+    );
+    await expect(hub.call("broken", "x", {})).rejects.toThrow(/missing LINKEDIN_CLIENT_ID/);
+    await hub.closeAll();
+  }, 20000);
+});

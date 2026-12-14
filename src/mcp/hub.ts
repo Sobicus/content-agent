@@ -36,18 +36,24 @@ function pickEnv(names: string[], env: NodeJS.ProcessEnv): Record<string, string
  * Other keys, like ANTHROPIC_API_KEY, are not leaked to third-party servers.
  */
 export const connectStdio: ConnectFn = async (name, config, extraEnv) => {
-  const transport: Transport = new StdioClientTransport({
+  const transport = new StdioClientTransport({
     command: config.command,
     args: config.args,
     env: { ...getDefaultEnvironment(), ...pickEnv(config.passEnv, process.env), ...config.env, ...extraEnv },
     ...(config.cwd ? { cwd: config.cwd } : {}),
     stderr: "pipe",
   });
+  // Drain the server's stderr (an unread pipe can block a chatty server) and keep the tail for error messages.
+  let stderrTail = "";
+  transport.stderr?.on("data", (chunk: Buffer) => {
+    stderrTail = (stderrTail + chunk.toString()).slice(-2000);
+  });
   const client = new Client({ name: "content-agent", version: "0.1.0" });
   try {
-    await client.connect(transport);
+    await client.connect(transport as Transport);
   } catch (error) {
-    throw new Error(`Cannot start MCP server "${name}" (${config.command} ${config.args.join(" ")}): ${(error as Error).message}`);
+    const tail = stderrTail.trim() ? `\nServer output:\n${stderrTail.trim()}` : "";
+    throw new Error(`Cannot start MCP server "${name}" (${config.command} ${config.args.join(" ")}): ${(error as Error).message}${tail}`);
   }
   return {
     async listTools() {
