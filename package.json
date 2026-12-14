@@ -1,0 +1,19 @@
+{
+  "name": "content-agent",
+  "version": "0.1.0",
+  "description": "Open-source agent that turns a topic into a fact-checked LinkedIn post written in your own voice.",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "content-agent": "dist/cli.js" },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

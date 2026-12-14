@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# user data: never commit
+workspace/
+.content-agent/
+drafts/
+.claude/settings.local.json
+.claude/
