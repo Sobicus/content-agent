@@ -4,16 +4,33 @@
   "description": "Open-source agent that turns a topic into a fact-checked LinkedIn post written in your own voice.",
   "license": "MIT",
   "type": "module",
-  "bin": { "content-agent": "dist/cli.js" },
+  "bin": {
+    "content-agent": "dist/cli.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest"
   },
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "@ai-sdk/openai-compatible": "^3.0.105",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "ai": "^7.1.5",
+    "commander": "^15.1.0",
+    "ollama-ai-provider-v2": "^4.1.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
 }
