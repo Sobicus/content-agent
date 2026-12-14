@@ -18,7 +18,8 @@
     "linkedin": {
       "command": "node",
       "args": ["/absolute/path/to/mcp-linkedin/dist/cli.js"],
-      "env": {}
+      "env": {},
+      "passEnv": ["LINKEDIN_CLIENT_ID", "LINKEDIN_CLIENT_SECRET"]
     }
   },
   "maxSteps": {}

@@ -36,6 +36,8 @@ const mcpServerSchema = z.object({
   command: z.string(),
   args: z.array(z.string()).default([]),
   env: z.record(z.string(), z.string()).default({}),
+  /** Names of variables copied from the agent's environment (e.g. keys from the home .env). Others are not passed. */
+  passEnv: z.array(z.string()).default([]),
   cwd: z.string().optional(),
   /** Pipeline stages that may call this server's tools (e.g. ["research"]). Publishing does not need this. */
   stages: z.array(z.enum(STAGES)).default([]),
