@@ -1,0 +1,25 @@
+{
+  "defaultPersona": "default",
+  "llm": {
+    "providers": {
+      "anthropic": { "type": "anthropic", "apiKeyEnv": "ANTHROPIC_API_KEY" },
+      "ollama": { "type": "ollama", "baseURL": "http://localhost:11434/api" }
+    },
+    "default": { "provider": "anthropic", "model": "claude-opus-5-5" },
+    "stages": {}
+  },
+  "search": {
+    "provider": "tavily",
+    "apiKeyEnv": "TAVILY_API_KEY",
+    "maxResults": 6,
+    "maxPageChars": 12000
+  },
+  "mcpServers": {
+    "linkedin": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-linkedin/dist/cli.js"],
+      "env": {}
+    }
+  },
+  "maxSteps": {}
+}
