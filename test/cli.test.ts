@@ -104,7 +104,7 @@ describe("cli", () => {
     const init = await run(home, ["init"]);
     expect(init.out).toContain("Next steps");
     expect(existsSync(join(home, "personas", "me", "profile.md"))).toBe(true);
-    expect((await run(home, ["personas"])).out).toBe("me");
+    expect((await run(home, ["personas"])).out).toBe("me  (default)");
     const skills = (await run(home, ["skills"])).out;
     expect(skills).toContain("war-story");
     expect(skills.split("\n")).toHaveLength(6);

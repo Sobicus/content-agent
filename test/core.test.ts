@@ -124,11 +124,27 @@ describe("init and persona", () => {
     expect(existsSync(join(home, "config.json"))).toBe(true);
     expect(existsSync(join(home, ".env"))).toBe(true);
     expect(existsSync(personaPaths(home, "me").drafts)).toBe(true);
+    expect(JSON.parse(readFileSync(join(home, "config.json"), "utf8")).defaultPersona).toBe("me");
 
     writeFiles(home, { "personas/me/profile.md": "# Me, edited" });
     const second = initHome(home, "me");
     expect(second.created).toEqual([]);
     expect(readFileSync(join(home, "personas/me/profile.md"), "utf8")).toBe("# Me, edited");
+  });
+
+  it("keeps an existing config's default persona when adding another persona", () => {
+    const home = tempDir();
+    initHome(home, "me");
+    const added = initHome(home, "brand");
+    expect(added.skipped).toContain(join(home, "config.json"));
+    expect(JSON.parse(readFileSync(join(home, "config.json"), "utf8")).defaultPersona).toBe("me");
+    expect(existsSync(personaPaths(home, "brand").profile)).toBe(true);
+  });
+
+  it("rejects a bad persona name before writing anything", () => {
+    const home = join(tempDir(), "fresh");
+    expect(() => initHome(home, "../evil")).toThrow();
+    expect(existsSync(home)).toBe(false);
   });
 
   it("loads the template persona", () => {
