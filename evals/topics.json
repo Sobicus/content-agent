@@ -1,0 +1,10 @@
+[
+  { "topic": "Why Node.js streams with backpressure beat reading a whole file into memory", "skill": "how-to" },
+  { "topic": "Cache stampede in Redis: what it is and three ways to prevent it", "skill": "pitfalls" },
+  { "topic": "Kafka vs RabbitMQ for an order-processing service", "skill": "architecture-breakdown" },
+  { "topic": "Myth: Node.js is single-threaded, so CPU work is fine as long as it is async", "skill": "myth-vs-reality" },
+  { "topic": "N+1 queries in TypeORM and how to spot them", "skill": "pitfalls" },
+  { "topic": "Graceful shutdown of a NestJS service in Kubernetes", "skill": "how-to" },
+  { "topic": "What a year of running Elasticsearch in production taught me", "skill": "lessons-learned", "angle": "Use only general lessons; the author has not given personal details." },
+  { "topic": "Idempotency keys for payment APIs", "skill": "architecture-breakdown" }
+]

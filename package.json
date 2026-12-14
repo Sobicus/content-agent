@@ -16,7 +16,10 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "dev": "tsc -p tsconfig.build.json --watch",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.120",
@@ -32,5 +35,34 @@
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
+  },
+  "keywords": [
+    "linkedin",
+    "ai-agent",
+    "mcp",
+    "content",
+    "ghostwriter",
+    "claude",
+    "fact-check",
+    "personal-brand"
+  ],
+  "files": [
+    "dist",
+    "skills",
+    "channels",
+    "templates",
+    "evals",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sobicus/content-agent.git"
   }
 }

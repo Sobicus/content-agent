@@ -8,7 +8,7 @@ import { parseSources, type SourcePolicy } from "./sources.js";
 export const LANGUAGES = ["en", "ru"] as const;
 export type Language = (typeof LANGUAGES)[number];
 
-const styleMetaSchema = z.object({
+export const styleMetaSchema = z.object({
   language: z.enum(["en", "ru", "both"]).default("en"),
   bannedPhrases: z.array(z.string()).default([]),
   hashtags: z.object({ min: z.number().int().min(0).default(0), max: z.number().int().min(0).default(5) }).default({ min: 0, max: 5 }),

@@ -1,0 +1,21 @@
+// Public API of the core. The CLI is one interface on top of it; a server or bot can be another.
+export { createApp, type App, type AppOptions } from "./app.js";
+export { loadConfig, parseConfig, type AppConfig, type Stage } from "./core/config.js";
+export { resolveHome } from "./core/home.js";
+export { initHome } from "./core/init.js";
+export { loadPersona, type Persona, type Language } from "./core/persona.js";
+export { loadSkills, type Skill } from "./core/skills.js";
+export { loadChannels, type Channel } from "./core/channels.js";
+export { parseSources, tierOf, type SourcePolicy } from "./core/sources.js";
+export { DraftStore, type Draft, type DraftStatus } from "./drafts/store.js";
+export { runAgentLoop, type AgentTool, type LoopEvent } from "./harness/loop.js";
+export { AiSdkClient, createStageClient } from "./llm/aiSdk.js";
+export type { LlmClient, LlmRequest, LlmStep, ToolCall, ToolSpec, Usage } from "./llm/types.js";
+export { McpHub, type McpConnection } from "./mcp/hub.js";
+export { createSearchTools, TavilyProvider, type SearchProvider } from "./search/search.js";
+export { createDrafts, reviseDraft, regenerateDraft, type PipelineDeps, type PipelineInput } from "./pipeline/run.js";
+export { runChecks } from "./pipeline/checks.js";
+export { publishDraft, PublishBlockedError } from "./publish/publish.js";
+export { reviewLoop, type ReviewGateway, type ReviewDecision } from "./review/review.js";
+export { learnStyle } from "./style/learn.js";
+export { runEvals, loadEvalTopics } from "./evals/evals.js";

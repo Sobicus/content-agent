@@ -10,3 +10,4 @@ export const PACKAGE_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..", 
 export const BUILTIN_SKILLS_DIR = join(PACKAGE_ROOT, "skills");
 export const BUILTIN_CHANNELS_DIR = join(PACKAGE_ROOT, "channels");
 export const TEMPLATES_DIR = join(PACKAGE_ROOT, "templates");
+export const EVAL_TOPICS_FILE = join(PACKAGE_ROOT, "evals", "topics.json");
